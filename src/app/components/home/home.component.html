@@ -1,0 +1,107 @@
+<div class="main-content" style="margin-top: 0px">
+  <ng-container>
+    <carousel
+      class="text-center"
+      cellWidth="100%"
+      [transitionDuration]="800"
+      transitionTimingFunction="ease-in-out"
+      [height]="900"
+      [arrows]="true"
+      [autoplay]="true"
+      [autoplayInterval]="2500"
+      [pauseOnHover]="false"
+      [loop]="true"
+    >
+      <div
+        class="carousel-cell video"
+        *ngFor="let movieDetails of trendingList"
+      >
+        <section class="header">
+          <app-video-header
+            [data]="movieDetails"
+            [isCarousel]="true"
+          ></app-video-header>
+        </section>
+      </div>
+    </carousel>
+  </ng-container>
+</div>
+
+<!-- Latest Trailers Section -->
+<app-latest-trailers></app-latest-trailers>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap");
+</style>
+
+<div style="font-family: &quot;DM Sans&quot;, sans-serif" class="py-4">
+  <!-- ── Title ── -->
+  <div class="position-relative d-inline-block mb-4">
+    <h2
+      style="
+        font-family: &quot;Bebas Neue&quot;, sans-serif;
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        letter-spacing: 0.06em;
+        color: #f0f0f5;
+        margin: 0;
+      "
+    >
+      Trending Categories
+    </h2>
+    <div
+      style="
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #e50914, transparent);
+        border-radius: 2px;
+      "
+    ></div>
+  </div>
+
+  <!-- ── Category Tabs ── -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <button
+      *ngFor="let category of trendingCategories"
+      (click)="changeTrendingCategory(category.id)"
+      (mouseenter)="hoveredTab = category.id"
+      (mouseleave)="hoveredTab = null"
+      [ngStyle]="getTrendingTabStyle(category.id)"
+    >
+      {{ category.name }}
+    </button>
+  </div>
+
+  <!-- ── Trending Content ── -->
+  <div>
+    <app-trending-backdrops
+      *ngIf="activeTrendingCategory === 'upcoming'"
+      [title]="trendingMoviesTitle"
+      [trendingList]="upcomingMovieList"
+    >
+    </app-trending-backdrops>
+
+    <app-trending-backdrops
+      *ngIf="activeTrendingCategory === 'netflix'"
+      [title]="trendingTvshowsTitleInNetflix"
+      [trendingList]="trendingInNetflix"
+    >
+    </app-trending-backdrops>
+
+    <app-trending-backdrops
+      *ngIf="activeTrendingCategory === 'amazon'"
+      [title]="trendingTvshowsTitleInAmazon"
+      [trendingList]="trendingInPrime"
+    >
+    </app-trending-backdrops>
+
+    <app-trending-backdrops
+      *ngIf="activeTrendingCategory === 'topGrossing'"
+      [title]="topGrossingMovies"
+      [trendingList]="topGrossingMoviesList"
+    >
+    </app-trending-backdrops>
+  </div>
+</div>

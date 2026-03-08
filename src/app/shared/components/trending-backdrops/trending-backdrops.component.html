@@ -1,0 +1,170 @@
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+<div *ngIf="trendingList.length > 0" class="position-relative px-4">
+  <div [id]="carouselId" class="carousel slide" data-bs-ride="false">
+    <!-- Slides -->
+    <div class="carousel-inner">
+      <div
+        *ngFor="let chunk of trendingChunks; let slideIdx = index"
+        class="carousel-item"
+        [class.active]="slideIdx === 0"
+        style="animation: fadeIn 0.3s ease"
+      >
+        <div class="row g-2">
+          <div *ngFor="let trending of chunk" class="col-6 col-md-4 col-lg-3">
+            <!-- Card -->
+            <div
+              class="position-relative rounded-2 overflow-hidden"
+              style="aspect-ratio: 16/9; background: #1a1a26; cursor: pointer"
+              (mouseenter)="hoveredCard = trending.id"
+              (mouseleave)="hoveredCard = null"
+              [routerLink]="[
+                trending.title ? '/moviedetails' : '/tvshowdetails',
+                trending.id,
+              ]"
+            >
+              <!-- Thumbnail -->
+              <img
+                *ngIf="trending.backdrop_path; else noImg"
+                [src]="highQualityImgUrl + trending.backdrop_path"
+                [alt]="trending.original_title || trending.name"
+                class="w-100 h-100"
+                [ngStyle]="getThumbStyle(trending.id)"
+              />
+              <ng-template #noImg>
+                <img
+                  src="assets/images/no-image.png"
+                  alt="no image"
+                  class="w-100 h-100"
+                  style="object-fit: cover; display: block"
+                />
+              </ng-template>
+
+              <!-- Dark overlay on hover -->
+              <div
+                class="position-absolute top-0 start-0 w-100 h-100"
+                [ngStyle]="getOverlayStyle(trending.id)"
+              ></div>
+
+              <!-- Title bar -->
+              <div
+                class="position-absolute bottom-0 start-0 end-0"
+                [ngStyle]="getTitleStyle(trending.id)"
+              >
+                {{ trending.title || trending.name }}
+              </div>
+            </div>
+            <!-- /card -->
+          </div>
+          <!-- /col -->
+        </div>
+        <!-- /row -->
+      </div>
+      <!-- /carousel-item -->
+    </div>
+    <!-- /carousel-inner -->
+
+    <!-- Prev -->
+    <button
+      class="carousel-control-prev"
+      type="button"
+      [attr.data-bs-target]="'#' + carouselId"
+      data-bs-slide="prev"
+      style="width: 40px; left: -16px"
+    >
+      <span
+        class="d-flex align-items-center justify-content-center"
+        style="
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: rgba(229, 9, 20, 0.9);
+          box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+        "
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="#fff"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M15 18l-6-6 6-6"
+          />
+        </svg>
+      </span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+
+    <!-- Next -->
+    <button
+      class="carousel-control-next"
+      type="button"
+      [attr.data-bs-target]="'#' + carouselId"
+      data-bs-slide="next"
+      style="width: 40px; right: -16px"
+    >
+      <span
+        class="d-flex align-items-center justify-content-center"
+        style="
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: rgba(229, 9, 20, 0.9);
+          box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+        "
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="#fff"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M9 18l6-6-6-6"
+          />
+        </svg>
+      </span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+  <!-- /carousel -->
+
+  <!-- Dots -->
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button
+      *ngFor="let chunk of trendingChunks; let dotIdx = index"
+      type="button"
+      [attr.data-bs-target]="'#' + carouselId"
+      [attr.data-bs-slide-to]="dotIdx"
+      style="
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: none;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.25);
+        cursor: pointer;
+      "
+    ></button>
+  </div>
+</div>

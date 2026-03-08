@@ -1,0 +1,114 @@
+<div class="page-container">
+  <nav
+    class="navigation navbar navbar-expand navbar-dark shadow-5-strong"
+    [attr.style]="lapdevice ? 'margin-top: -40px' : ''"
+  >
+    <!--menu-btn--------------->
+    <ng-container *ngIf="mobiledevice">
+      <input type="checkbox" class="menu-btn" id="menu-btn" />
+      <label for="menu-btn" class="menu-icon">
+        <span class="nav-icon"></span> </label
+    ></ng-container>
+
+    <!--logo------------------->
+    <a href="index.html" class="logo"> CINEMATIC<span>HOME</span> </a>
+    <!--menu------------------->
+    <ul class="menu">
+      <li><a href="" (click)="closeMenu()">Home</a></li>
+      <li>
+        <a routerLink="/movies" routerLinkActive="active" (click)="closeMenu()"
+          >Movies</a
+        >
+      </li>
+      <li>
+        <a routerLink="/tvshows" routerLinkActive="active" (click)="closeMenu()"
+          >TV Shows</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/collections"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+          >Collections</a
+        >
+      </li>
+      <li>
+        <a routerLink="/peoples" routerLinkActive="active" (click)="closeMenu()"
+          >Peoples</a
+        >
+      </li>
+      <li>
+        <a routerLink="/mylist" routerLinkActive="active" (click)="closeMenu()"
+          >MyList</a
+        >
+      </li>
+    </ul>
+    <div class="container-fluid show-right-nav">
+      <div class="collapse navbar-collapse" id="navbarsExample02">
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="">HOME</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/movies" routerLinkActive="active"
+                >MOVIES</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/tvshows"
+                routerLinkActive="active"
+                >TVSHOWS</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/collections"
+                routerLinkActive="active"
+                >COLLECTIONS</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                routerLink="/peoples"
+                routerLinkActive="active"
+                >PEOPLES</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/mylist" routerLinkActive="active"
+                >MYLIST</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div id="progress" style="cursor: pointer">
+    <span id="progress-value" (click)="scrollToTop()" style="color: red">
+      <i class="fa-solid fa-arrow-up"></i>
+    </span>
+  </div>
+
+  <div class="content-wrap">
+    <div class="main-content" *ngIf="!splashScreen">
+      <router-outlet (activate)="onActivate($event)"></router-outlet>
+    </div>
+
+    <app-loader *ngIf="splashScreen" type="spinner" height="85vh"></app-loader>
+  </div>
+
+  <!--==footer==============================-->
+  <footer *ngIf="!splashScreen">
+    <!--footer-logo--->
+    <a href="index.html" class="logo"> CINEMATIC<span>HOME</span> </a>
+    <!--copyright----->
+    <span class="copyright"> Copyright 2026 - Done By Belal Mohamed </span>
+  </footer>
+</div>

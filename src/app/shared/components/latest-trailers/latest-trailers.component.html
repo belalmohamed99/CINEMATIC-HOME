@@ -1,0 +1,315 @@
+<!-- Keyframes + Google Fonts -->
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap");
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+<div style="font-family: &quot;DM Sans&quot;, sans-serif" class="py-4">
+  <!-- ── Title ── -->
+  <div class="position-relative d-inline-block mb-4">
+    <h2
+      style="
+        font-family: &quot;Bebas Neue&quot;, sans-serif;
+        font-size: clamp(2.2rem, 5vw, 3.8rem);
+        letter-spacing: 0.06em;
+        color: #f0f0f5;
+        margin: 0;
+      "
+    >
+      Latest Trailers
+    </h2>
+    <div
+      style="
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #e50914, transparent);
+        border-radius: 2px;
+      "
+    ></div>
+  </div>
+
+  <!-- ── Category Tabs ── -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <button
+      *ngFor="let category of categories"
+      (click)="changeCategory(category.id)"
+      (mouseenter)="hoveredTab = category.id"
+      (mouseleave)="hoveredTab = null"
+      [ngStyle]="getTabStyle(category.id)"
+    >
+      {{ category.name }}
+    </button>
+  </div>
+
+  <!-- ── Trailers Area ── -->
+  <div style="min-height: 300px">
+    <!-- Loading -->
+    <div
+      *ngIf="loading"
+      class="d-flex flex-column align-items-center justify-content-center gap-3"
+      style="height: 260px; color: #7a7a9a; font-size: 0.9rem"
+    >
+      <div
+        style="
+          width: 36px;
+          height: 36px;
+          border: 2px solid rgba(255, 255, 255, 0.07);
+          border-top-color: #e50914;
+          border-radius: 50%;
+          animation: spin 0.8s linear infinite;
+        "
+      ></div>
+      <p class="mb-0">Loading trailers...</p>
+    </div>
+
+    <!-- Error -->
+    <div
+      *ngIf="error && !loading"
+      class="d-flex align-items-center justify-content-center"
+      style="height: 260px"
+    >
+      <p
+        class="mb-0 px-4 py-3 rounded-2"
+        style="
+          color: #e50914;
+          font-size: 0.9rem;
+          border: 1px solid rgba(229, 9, 20, 0.3);
+          background: rgba(229, 9, 20, 0.08);
+        "
+      >
+        {{ error }}
+      </p>
+    </div>
+
+    <!-- ── Carousel ── -->
+    <div *ngIf="!loading && !error">
+      <ng-container *ngIf="trailers.length > 0; else noTrailers">
+        <!-- position:relative + px-4 يخلي الأسهم تبقى جوه المساحة -->
+        <div class="position-relative px-4">
+          <div
+            id="trailersCarousel"
+            class="carousel slide"
+            data-bs-ride="false"
+          >
+            <div class="carousel-inner">
+              <div
+                *ngFor="let chunk of trailerChunks; let slideIdx = index"
+                class="carousel-item"
+                [class.active]="slideIdx === 0"
+                style="animation: fadeIn 0.35s ease"
+              >
+                <!-- row بدون g-3 عشان مفيش gaps كبيرة، بنستخدم g-2 -->
+                <div class="row g-2">
+                  <div
+                    *ngFor="let trailer of chunk"
+                    class="col-6 col-md-4 col-lg-3"
+                  >
+                    <!-- Card -->
+                    <div
+                      class="position-relative rounded-2 overflow-hidden w-100"
+                      style="
+                        aspect-ratio: 16/9;
+                        background: #1a1a26;
+                        cursor: pointer;
+                      "
+                      (mouseenter)="hoveredTrailer = trailer.id"
+                      (mouseleave)="hoveredTrailer = null"
+                    >
+                      <!-- Thumbnail -->
+                      <img
+                        [src]="trailer.videoThumbnail"
+                        [alt]="trailer.title"
+                        class="w-100 h-100"
+                        [ngStyle]="getThumbStyle(trailer.id)"
+                      />
+
+                      <!-- Play Overlay -->
+                      <div
+                        class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+                        (click)="openTrailer(trailer)"
+                        [ngStyle]="getOverlayStyle(trailer.id)"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="48"
+                          height="48"
+                          viewBox="0 0 55 55"
+                          [ngStyle]="getPlayIconStyle(trailer.id)"
+                        >
+                          <circle
+                            cx="27.5"
+                            cy="27.5"
+                            r="26.75"
+                            fill="none"
+                            stroke="#fff"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.5"
+                          />
+                          <path
+                            fill="none"
+                            stroke="#fff"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="1.5"
+                            d="M20.97 40.81L40.64 27.5 20.97 14.19v26.62z"
+                          />
+                        </svg>
+                      </div>
+
+                      <!-- Title bar -->
+                      <div
+                        class="position-absolute bottom-0 start-0 end-0"
+                        [ngStyle]="getTitleBarStyle(trailer.id)"
+                      >
+                        {{ trailer.title }}
+                      </div>
+                    </div>
+                    <!-- /card -->
+                  </div>
+                  <!-- /col -->
+                </div>
+                <!-- /row -->
+              </div>
+              <!-- /carousel-item -->
+            </div>
+            <!-- /carousel-inner -->
+
+            <!-- Prev Arrow -->
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#trailersCarousel"
+              data-bs-slide="prev"
+              style="width: 40px; left: -16px"
+            >
+              <span
+                class="d-flex align-items-center justify-content-center"
+                style="
+                  width: 36px;
+                  height: 36px;
+                  border-radius: 50%;
+                  background: rgba(229, 9, 20, 0.9);
+                  box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="#fff"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    d="M15 18l-6-6 6-6"
+                  />
+                </svg>
+              </span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+
+            <!-- Next Arrow -->
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#trailersCarousel"
+              data-bs-slide="next"
+              style="width: 40px; right: -16px"
+            >
+              <span
+                class="d-flex align-items-center justify-content-center"
+                style="
+                  width: 36px;
+                  height: 36px;
+                  border-radius: 50%;
+                  background: rgba(229, 9, 20, 0.9);
+                  box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke="#fff"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    d="M9 18l6-6-6-6"
+                  />
+                </svg>
+              </span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+          <!-- /carousel -->
+
+          <!-- Dots -->
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <button
+              *ngFor="let chunk of trailerChunks; let dotIdx = index"
+              type="button"
+              data-bs-target="#trailersCarousel"
+              [attr.data-bs-slide-to]="dotIdx"
+              style="
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                border: none;
+                padding: 0;
+                background: rgba(255, 255, 255, 0.25);
+                cursor: pointer;
+              "
+            ></button>
+          </div>
+        </div>
+        <!-- /position-relative px-4 -->
+      </ng-container>
+
+      <!-- Empty -->
+      <ng-template #noTrailers>
+        <div
+          class="d-flex align-items-center justify-content-center"
+          style="height: 200px; color: #7a7a9a; font-size: 0.9rem"
+        >
+          <p class="mb-0">No trailers available for this category.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+  <!-- /trailers area -->
+</div>
+<!-- /wrapper -->
+
+<!-- Modal -->
+<ng-container *ngIf="openPopUp">
+  <app-pop-up-modal
+    [openModal]="openPopUp"
+    [data]="selectedTrailer"
+    [isImage]="false"
+    [isVideo]="true"
+    (resetData)="resetData($event)"
+  ></app-pop-up-modal>
+</ng-container>

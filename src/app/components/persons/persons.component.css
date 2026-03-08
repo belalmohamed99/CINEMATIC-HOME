@@ -1,0 +1,227 @@
+
+.person {
+  width: 250px;
+  margin: 1rem;
+  border-radius: 3px;
+  box-shadow: 0.2px 4px 5px rgba(0, 0, 0, 0.1);
+  background-color: var(--secondary-color);
+  transition: background-color 2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.person img {
+  width: 100%;
+}
+
+.person-info {
+  color: var(--base-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 00.5rem 1rem 1rem;
+  letter-spacing: 0.5px;
+}
+
+.person-info h4 {
+  margin-top: 0;
+  width: 80%;
+  font-size: 20px;
+}
+.no-image {
+  object-fit: cover;
+  height: 376px;
+}
+
+.person-info span {
+  background-color: var(--primary-color);
+  padding: 0.25rem;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+.person:hover {
+  cursor: pointer;
+}
+
+figure {
+  margin: 0;
+  padding: 0;
+  background: var(--secondary-color);
+  overflow: hidden;
+}
+
+/* Shine */
+.person figure {
+  position: relative;
+}
+.person figure::before {
+  position: absolute;
+  top: 0;
+  left: -85%;
+  z-index: 2;
+  display: block;
+  content: "";
+  width: 50%;
+  height: 100%;
+  background: -webkit-linear-gradient(
+    left,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  -webkit-transform: skewX(-25deg);
+  transform: skewX(-25deg);
+}
+.person figure:hover::before {
+  -webkit-animation: shine 1.5s;
+  animation: shine 1.5s;
+}
+@-webkit-keyframes shine {
+  100% {
+    left: 125%;
+  }
+}
+@keyframes shine {
+  100% {
+    left: 125%;
+  }
+}
+
+
+ngb-rating {
+  color: var(--base-orange);
+  font-size: 20px;
+}
+
+.date {
+  color: var(--base-white);
+  display: flex;
+  justify-content: start;
+  margin: 5px;
+  padding: 5px;
+}
+
+.infinite-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0 24px;
+  min-height: 44px;
+}
+
+.infinite-text {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+
+
+@media only screen and (min-width: 600px) {
+  .sm-search {
+    display: none;
+  }
+  .lg-search {
+    width: 30%;
+    margin: auto;
+  }
+  .search-list {
+    position: absolute;
+    max-height: 500px;
+    overflow-y: scroll;
+    z-index: 10;
+  }
+  .search-element .form-control {
+    width: 90%;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+  }
+  .search-element h3 {
+    font-size: 1.4rem;
+  }
+  .search-list {
+    width: 35%;
+    right: 47%;
+    -webkit-transform: translateX(50%);
+    -ms-transform: translateX(50%);
+    transform: translateX(50%);
+  }
+  .search-list .search-list-item {
+    width: 80%;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .search-list {
+    position: absolute;
+    right: 0;
+    max-height: 500px;
+    overflow-y: scroll;
+    z-index: 10;
+  }
+  .search-element .form-control {
+    width: 90%;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+  }
+  .search-element h3 {
+    font-size: 1.4rem;
+  }
+  .search-list {
+    width: 90%;
+    right: 50%;
+    -webkit-transform: translateX(50%);
+    -ms-transform: translateX(50%);
+    transform: translateX(50%);
+  }
+  .search-list .search-list-item {
+    width: 100%;
+  }
+  .person {
+    width: 500px;
+    margin: 1rem;
+    /* width: 165px;
+    margin: 0.4rem; */
+    border-radius: 3px;
+    box-shadow: 0.2px 4px 5px rgba(0, 0, 0, 0.1);
+    background-color: var(--secondary-color);
+    position: relative;
+    overflow: hidden;
+  }
+  .person-info h4 {
+    margin-top: 0;
+    width: 80%;
+    font-size: 30px;
+  }
+  .person-rating {
+    margin: 5px;
+    width: auto;
+  }
+  .search {
+    background-color: transparent;
+    border: 2px solid var(--secondary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    color: var(--base-white);
+    font-family: inherit;
+    height: 60px;
+  }
+  .sm-search {
+    margin-left: 50px;
+    margin-right: 50px;
+    /* margin-top: 10px; */
+    margin-bottom: 20px;
+    display: block;
+  }
+  .lg-search {
+    display: none;
+  }
+  .navbar-nav {
+    width: 100%;
+    margin: auto;
+  }
+}
